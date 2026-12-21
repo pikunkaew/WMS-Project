@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WMS | Warehouse Management System</title>
+
+    <!-- เชื่อมต่อไฟล์ CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- ไอคอนเว็บไซต์ -->
+    <meta name="theme-color" content="#102B50">
+</head>
+<body class="login-page">
+
+    <!-- พื้นหลังเว็บไซต์ -->
+    <div class="login-container">
+
+        <!-- ส่วนโลโก้ -->
+        <div class="brand-section">
+
+            <div class="brand-icon">
+                <span>W</span>
+            </div>
+
+            <h1>WAREHOUSE</h1>
+            <h2>MANAGEMENT SYSTEM</h2>
+
+            <p class="brand-description">
+                ระบบบริหารจัดการคลังสินค้าอัจฉริยะ
+            </p>
+
+        </div>
+
+
+        <!-- กล่องเข้าสู่ระบบ -->
+        <div class="login-box">
+
+            <div class="login-heading">
+                <h2>เข้าสู่ระบบ</h2>
+
+                <p>
+                    กรุณากรอกข้อมูลเพื่อเข้าใช้งานระบบ
+                </p>
+            </div>
+
+
+            <!-- แบบฟอร์มเข้าสู่ระบบ -->
+            <form id="loginForm">
+
+                <div class="form-group">
+
+                    <label for="email">
+                        อีเมลผู้ใช้งาน
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="example@email.com"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">
+                        รหัสผ่าน
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="กรอกรหัสผ่านของคุณ"
+                        autocomplete="current-password"
+                        required
+                    >
+
+   
+                </div>
+
+                <!-- ลิงก์ลืมรหัสผ่าน -->
+                <div style="text-align: right; margin-bottom: 15px;">
+                    <a href="#" id="forgotPasswordLink"
+                       style="color: #1d4ed8; text-decoration: none; font-size: 14px;">
+                        ลืมรหัสผ่าน?
+                    </a>
+                </div>
+
+                <!-- ปุ่มเข้าสู่ระบบ -->
+                <button type="submit" id="loginButton">
+                    เข้าสู่ระบบ
+                </button>
+
+
+                <!-- ข้อความแจ้งเตือน -->
+                <p id="message" role="status"></p>
+
+            </form>
+
+
+            <!-- ข้อมูลผู้ใช้งาน -->
+            <div class="user-information">
+
+                <h3>สิทธิ์การเข้าใช้งาน</h3>
+
+                <div class="role-list">
+
+                    <div class="role-item">
+                        <span class="role-dot manager"></span>
+                        หัวหน้า (Manager)
+                    </div>
+
+                    <div class="role-item">
+                        <span class="role-dot admin"></span>
+                        แอดมิน (Admin)
+                    </div>
+
+                    <div class="role-item">
+                        <span class="role-dot employee"></span>
+                        พนักงาน (Employee)
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ส่วนท้าย -->
+        <footer class="footer">
+
+            <p>
+                Warehouse Management System
+            </p>
+
+            <p>
+                Created by: Ms.Pikunkaew  Authaiphaen
+                            Ms.Pornnatcha Srichatum
+                            Ms.Phijittra  Phaengchan
+            </p>
+
+            <p>
+                WMS Project
+            </p>
+
+        </footer>
+
+    </div>
+
+
+   <!-- เชื่อมต่อ Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- ตั้งค่าการเชื่อมต่อฐานข้อมูล -->
+<script src="supabase-config.js"></script>
+
+<!-- เชื่อมต่อระบบ JavaScript หลัก -->
+<script src="script.js"></script>
+
+</body>
+</html>

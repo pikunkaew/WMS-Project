@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102B50">
+    <meta name="description" content="WMS Warehouse Management System - Storage Location">
+    <title>WMS | Storage Location</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>WMS</h2>
+            <p>WAREHOUSE SYSTEM</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="products.html">ข้อมูลสินค้า</a>
+            <a href="stock-in.html">รับสินค้าเข้า</a>
+            <a href="stock-out.html">จ่ายสินค้าออก</a>
+            <a href="storage.html" class="active">ตำแหน่งจัดเก็บ</a>
+            <a href="reports.html">รายงานคลังสินค้า</a>
+            <a href="stock-audit.html">ตรวจสอบสต็อก</a>
+            <a href="users.html" data-admin-only>จัดการผู้ใช้งาน</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>WMS Project</p>
+            <p>Version 1.0</p>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div>
+                <h2>ตำแหน่งจัดเก็บสินค้า</h2>
+                <p>Storage Location Management</p>
+            </div>
+
+            <div class="user-profile">
+                <div class="user-avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <p>Admin</p>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- Page Title -->
+        <section class="welcome-section">
+            <h1>จัดการพื้นที่จัดเก็บสินค้า</h1>
+            <p>ตรวจสอบพื้นที่ว่างและตำแหน่งจัดเก็บสินค้าในคลัง</p>
+        </section>
+
+        <!-- Summary -->
+        <section class="summary-grid">
+
+            <div class="summary-card">
+                <p>จำนวนพื้นที่จัดเก็บทั้งหมด</p>
+                <h2 id="totalLocations">10</h2>
+                <span>ตำแหน่ง</span>
+            </div>
+
+            <div class="summary-card">
+                <p>พื้นที่มีสินค้า</p>
+                <h2 id="occupiedLocations">0</h2>
+                <span>ตำแหน่ง</span>
+            </div>
+
+            <div class="summary-card">
+                <p>พื้นที่ว่าง</p>
+                <h2 id="emptyLocations">10</h2>
+                <span>ตำแหน่ง</span>
+            </div>
+
+            <div class="summary-card">
+                <p>โซนจัดเก็บ</p>
+                <h2 id="totalZones">2</h2>
+                <span>โซน</span>
+            </div>
+
+        </section>
+
+        <!-- Storage Map -->
+        <section class="content-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>แผนผังตำแหน่งจัดเก็บ</h2>
+                    <p>Warehouse Location Map</p>
+                </div>
+            </div>
+
+            <div class="storage-grid" id="storageGrid">
+                <!-- JavaScript แสดงตำแหน่งจัดเก็บ -->
+            </div>
+
+            <div class="storage-legend">
+                <span class="legend-occupied">■ มีสินค้า</span>
+                <span class="legend-empty">■ พื้นที่ว่าง</span>
+            </div>
+
+        </section>
+
+        <!-- Storage Details -->
+        <section class="content-card" style="margin-top:25px;">
+
+            <div class="section-heading">
+                <div>
+                    <h2>รายละเอียดตำแหน่งจัดเก็บ</h2>
+                    <p>Storage Location Details</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table id="storageTable">
+
+                    <thead>
+                        <tr>
+                            <th>ตำแหน่งจัดเก็บ</th>
+                            <th>รายการสินค้า</th>
+                            <th>จำนวนสินค้ารวม</th>
+                            <th>สถานะพื้นที่</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="storageTableBody">
+                        <!-- JavaScript แสดงรายละเอียดตำแหน่ง -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+       <footer class="dashboard-footer">
+    <p>Warehouse Management System</p>
+    <p>Created by: Ms.Pikunkaew Authaiphaen</p>
+    <p>Ms.Pornnatcha Srichatum</p>
+    <p>Ms.Phijittra Phaengchan</p>
+</footer>
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
+<script src="script.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const role = sessionStorage.getItem("wms_user_role");
+    const userName = sessionStorage.getItem("wms_user_name");
+
+    const roleNames = {
+        admin: "แอดมิน",
+        manager: "หัวหน้า",
+        employee: "พนักงาน"
+    };
+
+    const profile = document.querySelector(".user-profile");
+
+    if (profile) {
+        profile.querySelector("strong").textContent =
+            userName || "ผู้ใช้งาน";
+
+        profile.querySelector("p").textContent =
+            roleNames[role] || "ไม่ระบุตำแหน่ง";
+
+        profile.querySelector(".user-avatar").textContent =
+            (userName || "U").charAt(0).toUpperCase();
+    }
+
+});
+</script>
+
+</body>
+</html>
+

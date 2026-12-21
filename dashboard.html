@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102B50">
+    <meta name="description" content="WMS Warehouse Management System Dashboard">
+    <title>WMS | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>WMS</h2>
+            <p>WAREHOUSE SYSTEM</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="products.html">ข้อมูลสินค้า</a>
+            <a href="stock-in.html">รับสินค้าเข้า</a>
+            <a href="stock-out.html">จ่ายสินค้าออก</a>
+            <a href="storage.html">ตำแหน่งจัดเก็บ</a>
+            <a href="reports.html">รายงานคลังสินค้า</a>
+            <a href="users.html" data-admin-only>จัดการผู้ใช้งาน</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>WMS Project</p>
+            <p>Version 1.0</p>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div>
+                <h2>Dashboard</h2>
+                <p>ภาพรวมระบบจัดการคลังสินค้า</p>
+            </div>
+
+            <div class="user-profile">
+                <div class="user-avatar">M</div>
+                <div>
+                    <strong>Manager</strong>
+                    <p>หัวหน้าระบบ</p>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- Welcome -->
+        <section class="welcome-section">
+
+            <h1>ยินดีต้อนรับสู่ระบบ WMS</h1>
+
+            <p>
+                Warehouse Management System
+                ระบบบริหารจัดการคลังสินค้า
+            </p>
+
+        </section>
+
+        <!-- Summary Cards -->
+        <section class="summary-grid">
+
+            <div class="summary-card">
+                <p>สินค้าทั้งหมด</p>
+                <h2 id="dashboardTotalProducts">0</h2>
+                <span>รายการสินค้า</span>
+            </div>
+
+            <div class="summary-card">
+                <p>รับสินค้าเข้าทั้งหมด</p>
+                <h2 id="dashboardTotalIn">0</h2>
+                <span>จำนวนหน่วยที่รับเข้า</span>
+            </div>
+
+            <div class="summary-card">
+                <p>จ่ายสินค้าออกทั้งหมด</p>
+                <h2 id="dashboardTotalOut">0</h2>
+                <span>จำนวนหน่วยที่จ่ายออก</span>
+            </div>
+
+            <div class="summary-card">
+                <p>สินค้าใกล้หมด</p>
+                <h2 id="dashboardLowStock">0</h2>
+                <span>รายการที่ต้องตรวจสอบ</span>
+            </div>
+
+        </section>
+
+        <!-- Inventory Table -->
+        <section class="content-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>รายการสินค้าในคลัง</h2>
+                    <p>แสดงยอดคงเหลือและสถานะสินค้าล่าสุด</p>
+                </div>
+
+                <a href="products.html" class="dashboard-link">
+                    ดูข้อมูลสินค้าทั้งหมด
+                </a>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table id="dashboardProductTable">
+
+                  <thead>
+    <tr>
+        <th>รหัสสินค้า</th>
+        <th>ชื่อสินค้า</th>
+        <th>หมวดหมู่</th>
+        <th>จำนวนคงเหลือ</th>
+        <th>หน่วย</th>
+        <th>ตำแหน่งจัดเก็บ</th>
+        <th>สถานะ</th>
+    </tr>
+</thead>
+
+                    <tbody id="dashboardProductTableBody">
+
+                        <tr>
+                            <td colspan="7">
+                                กำลังโหลดข้อมูลสินค้า...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Recent Stock Movements -->
+        <section class="content-card" style="margin-top:25px;">
+
+            <div class="section-heading">
+                <div>
+                    <h2>การเคลื่อนไหวสินค้า</h2>
+                    <p>ประวัติการรับเข้าและจ่ายออกล่าสุด</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table id="dashboardMovementTable">
+
+<thead>
+    <tr>
+        <th>ประเภท</th>
+        <th>รหัสสินค้า</th>
+        <th>ชื่อสินค้า</th>
+        <th>จำนวน</th>
+        <th>วันที่</th>
+    </tr>
+</thead>
+
+<tbody id="dashboardMovementTableBody">
+    <tr>
+        <td colspan="5">กำลังโหลดข้อมูล...</td>
+    </tr>
+</tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Quick Menu -->
+        <section class="content-card" style="margin-top:25px;">
+
+            <div class="section-heading">
+                <div>
+                    <h2>เมนูจัดการคลังสินค้า</h2>
+                    <p>เลือกเมนูเพื่อเข้าสู่การทำงาน</p>
+                </div>
+            </div>
+
+            <div class="quick-menu-grid">
+
+                <a href="products.html" class="quick-menu-item">
+                    <strong>ข้อมูลสินค้า</strong>
+                    <span>จัดการรายการสินค้า</span>
+                </a>
+
+                <a href="stock-in.html" class="quick-menu-item">
+                    <strong>รับสินค้าเข้า</strong>
+                    <span>บันทึกรายการรับสินค้า</span>
+                </a>
+
+                <a href="stock-out.html" class="quick-menu-item">
+                    <strong>จ่ายสินค้าออก</strong>
+                    <span>บันทึกรายการจ่ายสินค้า</span>
+                </a>
+
+                <a href="storage.html" class="quick-menu-item">
+                    <strong>ตำแหน่งจัดเก็บ</strong>
+                    <span>ตรวจสอบพื้นที่จัดเก็บ</span>
+                </a>
+
+                <a href="reports.html" class="quick-menu-item">
+                    <strong>รายงานคลังสินค้า</strong>
+                    <span>ตรวจสอบข้อมูลและสรุปรายงาน</span>
+                </a>
+
+                <a href="users.html" class="quick-menu-item" data-admin-only>
+                    <strong>จัดการผู้ใช้งาน</strong>
+                    <span>จัดการบัญชีผู้ใช้งาน</span>
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <p>Warehouse Management System</p>
+            <p>Created by: Ms.Pikunkaew  Authaiphaen
+                            Ms.Pornnatcha Srichatum
+                            Ms.Phijittra  Phaengchan
+            </p>
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- เชื่อมต่อ Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- ตั้งค่าการเชื่อมต่อฐานข้อมูล -->
+<script src="supabase-config.js"></script>
+
+<!-- ระบบ JavaScript หลัก -->
+<script src="script.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const role = sessionStorage.getItem("wms_user_role");
+    const userName = sessionStorage.getItem("wms_user_name");
+
+    // ซ่อนเมนูจัดการผู้ใช้งานสำหรับผู้ที่ไม่ใช่ Admin
+    if (role !== "admin") {
+        document.querySelectorAll("[data-admin-only]").forEach(menu => {
+            menu.style.display = "none";
+        });
+    }
+
+    // เปลี่ยนชื่อและตำแหน่งผู้ใช้งาน
+    const roleNames = {
+        admin: "แอดมิน",
+        manager: "หัวหน้า",
+        employee: "พนักงาน"
+    };
+
+    const profile = document.querySelector(".user-profile");
+
+    if (profile) {
+        profile.querySelector("strong").textContent =
+            userName || "ผู้ใช้งาน";
+
+        profile.querySelector("p").textContent =
+            roleNames[role] || "ไม่ระบุตำแหน่ง";
+
+        profile.querySelector(".user-avatar").textContent =
+            (userName || "U").charAt(0).toUpperCase();
+    }
+
+});
+</script>
+</body>
+</html>

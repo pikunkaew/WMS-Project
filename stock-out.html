@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102B50">
+    <meta name="description" content="WMS Warehouse Management System - Stock Out">
+    <title>WMS | Stock Out</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>WMS</h2>
+            <p>WAREHOUSE SYSTEM</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="products.html">ข้อมูลสินค้า</a>
+            <a href="stock-in.html">รับสินค้าเข้า</a>
+            <a href="stock-out.html" class="active">จ่ายสินค้าออก</a>
+            <a href="storage.html">ตำแหน่งจัดเก็บ</a>
+            <a href="reports.html">รายงานคลังสินค้า</a>
+            <a href="users.html" data-admin-only>จัดการผู้ใช้งาน</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>WMS Project</p>
+            <p>Version 1.0</p>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div>
+                <h2>จ่ายสินค้าออก</h2>
+                <p>Stock Out Management</p>
+            </div>
+
+            <div class="user-profile">
+                <div class="user-avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <p>Admin</p>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- Welcome -->
+        <section class="welcome-section">
+            <h1>ระบบจ่ายสินค้าออกจากคลัง</h1>
+            <p>บันทึก ตรวจสอบ และจัดการรายการเบิกจ่ายสินค้าออกจากคลัง</p>
+        </section>
+
+        <!-- Stock Out Form -->
+        <section class="content-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>แบบฟอร์มจ่ายสินค้าออก</h2>
+                    <p>Stock Out Form</p>
+                </div>
+            </div>
+
+            <form id="stockOutForm">
+
+<label for="outCode">รหัสสินค้า</label>
+<input
+    type="text"
+    id="outCode"
+    list="productCodeList"
+    placeholder="พิมพ์หรือเลือกรหัสสินค้า"
+    autocomplete="off"
+    required
+>
+<datalist id="productCodeList"></datalist>
+
+<label for="outName">ชื่อสินค้า</label>
+<input
+    type="text"
+    id="outName"
+    placeholder="ชื่อสินค้าจะแสดงอัตโนมัติ"
+    readonly
+>
+
+                <label for="outQuantity">จำนวนที่จ่ายออก</label>
+                <input
+                    type="number"
+                    id="outQuantity"
+                    min="1"
+                    step="1"
+                    placeholder="กรอกจำนวนที่ต้องการจ่าย"
+                    required
+                >
+
+                <label for="outUnit">หน่วยสินค้า</label>
+                <input
+                    type="text"
+                    id="outUnit"
+                    placeholder="หน่วยสินค้าจากข้อมูลสินค้า"
+                    readonly
+                >
+
+                <label for="outReceiver">ผู้รับสินค้า</label>
+                <input
+                    type="text"
+                    id="outReceiver"
+                    placeholder="ชื่อผู้รับสินค้า"
+                    required
+                >
+
+                <label for="outDate">วันที่จ่ายสินค้า</label>
+                <input
+                    type="date"
+                    id="outDate"
+                    required
+                >
+
+                <label for="outNote">หมายเหตุ</label>
+                <textarea
+                    id="outNote"
+                    placeholder="รายละเอียดเพิ่มเติม (ถ้ามี)"
+                    rows="3"
+                ></textarea>
+
+                <button type="submit">
+                    บันทึกจ่ายสินค้าออก
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Stock Out History -->
+        <section class="content-card" style="margin-top:25px;">
+
+            <div class="section-heading">
+                <div>
+                    <h2>ประวัติการจ่ายสินค้าออก</h2>
+                    <p>Stock Out History</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table id="stockOutTable">
+
+
+<thead>
+    <tr>
+        <th>รหัสสินค้า</th>
+        <th>ชื่อสินค้า</th>
+        <th>จำนวน</th>
+        <th>หน่วย</th>
+        <th>ผู้รับสินค้า</th>
+        <th>วันที่จ่ายออก</th>
+        <th>จัดการ</th>
+    </tr>
+</thead>
+
+
+                    <tbody id="stockOutTableBody">
+</tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <p>Warehouse Management System</p>
+            <p>Created by: Ms.Pikunkaew  Authaiphaen
+                            Ms.Pornnatcha Srichatum
+                            Ms.Phijittra  Phaengchan</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
+<script src="script.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const role = sessionStorage.getItem("wms_user_role");
+    const userName = sessionStorage.getItem("wms_user_name");
+
+    const roleNames = {
+        admin: "แอดมิน",
+        manager: "หัวหน้า",
+        employee: "พนักงาน"
+    };
+
+    const profile = document.querySelector(".user-profile");
+
+    if (profile) {
+        profile.querySelector("strong").textContent =
+            userName || "ผู้ใช้งาน";
+
+        profile.querySelector("p").textContent =
+            roleNames[role] || "ไม่ระบุตำแหน่ง";
+
+        profile.querySelector(".user-avatar").textContent =
+            (userName || "U").charAt(0).toUpperCase();
+    }
+
+});
+</script>
+
+</body>
+</html>
+

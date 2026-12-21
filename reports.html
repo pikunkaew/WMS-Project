@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102B50">
+    <meta name="description" content="WMS Warehouse Management System - Warehouse Reports">
+    <title>WMS | Warehouse Reports</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>WMS</h2>
+            <p>WAREHOUSE SYSTEM</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="products.html">ข้อมูลสินค้า</a>
+            <a href="stock-in.html">รับสินค้าเข้า</a>
+            <a href="stock-out.html">จ่ายสินค้าออก</a>
+            <a href="storage.html">ตำแหน่งจัดเก็บ</a>
+            <a href="reports.html" class="active">รายงานคลังสินค้า</a>
+            <a href="users.html" data-admin-only>จัดการผู้ใช้งาน</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>WMS Project</p>
+            <p>Version 1.0</p>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div>
+                <h2>รายงานคลังสินค้า</h2>
+                <p>Warehouse Reports</p>
+            </div>
+
+            <div class="user-profile">
+                <div class="user-avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <p>Admin</p>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- Welcome -->
+        <section class="welcome-section">
+            <h1>รายงานสรุปคลังสินค้า</h1>
+            <p>ตรวจสอบข้อมูลและติดตามการเคลื่อนไหวของสินค้าในคลัง</p>
+        </section>
+
+        <!-- Summary -->
+        <section class="summary-grid">
+
+            <div class="summary-card">
+                <p>สินค้าทั้งหมด</p>
+                <h2 id="reportTotalProducts">0</h2>
+                <span>รายการสินค้า</span>
+            </div>
+
+            <div class="summary-card">
+                <p>จำนวนรับสินค้าเข้า</p>
+                <h2 id="reportTotalIn">0</h2>
+                <span>หน่วยสินค้า</span>
+            </div>
+
+            <div class="summary-card">
+                <p>จำนวนจ่ายสินค้าออก</p>
+                <h2 id="reportTotalOut">0</h2>
+                <span>หน่วยสินค้า</span>
+            </div>
+
+            <div class="summary-card">
+                <p>สินค้าใกล้หมด</p>
+                <h2 id="reportLowStock">0</h2>
+                <span>รายการสินค้า</span>
+            </div>
+
+        </section>
+
+        <!-- Stock Movement Report -->
+        <section class="content-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>สรุปการเคลื่อนไหวสินค้า</h2>
+                    <p>Stock Movement Report</p>
+                </div>
+            </div>
+
+            <div class="report-chart">
+
+                <div class="chart-row">
+                    <span>รับสินค้าเข้า</span>
+
+                    <div class="chart-track">
+                        <div
+                            class="chart-bar stock-in-bar"
+                            id="reportInBar"
+                            style="width:0%;">
+                        </div>
+                    </div>
+
+                    <strong id="reportInChartValue">0</strong>
+                </div>
+
+                <div class="chart-row">
+                    <span>จ่ายสินค้าออก</span>
+
+                    <div class="chart-track">
+                        <div
+                            class="chart-bar stock-out-bar"
+                            id="reportOutBar"
+                            style="width:0%;">
+                        </div>
+                    </div>
+
+                    <strong id="reportOutChartValue">0</strong>
+                </div>
+
+            </div>
+
+            <p style="margin-top:15px;color:#64748b;font-size:13px;">
+                * กราฟแสดงจำนวนสินค้ารับเข้าและจ่ายออกจากข้อมูลที่บันทึกในระบบ
+            </p>
+
+        </section>
+
+        <!-- Inventory Report -->
+        <section class="content-card" style="margin-top:25px;">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>รายงานสินค้าคงเหลือ</h2>
+                    <p>Inventory Report</p>
+                </div>
+
+                <button type="button" onclick="window.print()">
+                    พิมพ์รายงาน
+                </button>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table id="reportProductTable">
+
+                    <thead>
+                        <tr>
+                            <th>รหัสสินค้า</th>
+                            <th>ชื่อสินค้า</th>
+                            <th>จำนวนคงเหลือ</th>
+                            <th>หน่วย</th>
+                            <th>ตำแหน่งจัดเก็บ</th>
+                            <th>สถานะ</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reportProductTableBody">
+                        <tr>
+                            <td colspan="6">
+                                กำลังรอข้อมูลจากระบบ
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <p>Warehouse Management System</p>
+            <p>Created by: Ms.Pikunkaew  Authaiphaen
+                            Ms.Pornnatcha Srichatum
+                            Ms.Phijittra  Phaengchan</p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="script.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const role = sessionStorage.getItem("wms_user_role");
+    const userName = sessionStorage.getItem("wms_user_name");
+
+    const roleNames = {
+        admin: "แอดมิน",
+        manager: "หัวหน้า",
+        employee: "พนักงาน"
+    };
+
+    const profile = document.querySelector(".user-profile");
+
+    if (profile) {
+        profile.querySelector("strong").textContent =
+            userName || "ผู้ใช้งาน";
+
+        profile.querySelector("p").textContent =
+            roleNames[role] || "ไม่ระบุตำแหน่ง";
+
+        profile.querySelector(".user-avatar").textContent =
+            (userName || "U").charAt(0).toUpperCase();
+    }
+
+});
+</script>
+
+</body>
+</html>
+

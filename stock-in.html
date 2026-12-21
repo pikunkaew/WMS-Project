@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102B50">
+    <meta name="description" content="WMS Warehouse Management System - Stock In">
+    <title>WMS | Stock In</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>WMS</h2>
+            <p>WAREHOUSE SYSTEM</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="products.html">ข้อมูลสินค้า</a>
+            <a href="stock-in.html" class="active">รับสินค้าเข้า</a>
+            <a href="stock-out.html">จ่ายสินค้าออก</a>
+            <a href="storage.html">ตำแหน่งจัดเก็บ</a>
+            <a href="reports.html">รายงานคลังสินค้า</a>
+            <a href="users.html" data-admin-only>จัดการผู้ใช้งาน</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>WMS Project</p>
+            <p>Version 1.0</p>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div>
+                <h2>รับสินค้าเข้า</h2>
+                <p>Stock In Management</p>
+            </div>
+
+            <div class="user-profile">
+                <div class="user-avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <p>Admin</p>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- Welcome -->
+        <section class="welcome-section">
+            <h1>ระบบรับสินค้าเข้าคลัง</h1>
+            <p>บันทึก ตรวจสอบ และจัดการรายการสินค้าที่รับเข้าคลังสินค้า</p>
+        </section>
+
+        <!-- Stock In Form -->
+        <section class="content-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>แบบฟอร์มรับสินค้าเข้า</h2>
+                    <p>Stock In Form</p>
+                </div>
+            </div>
+
+<form id="stockInForm">
+
+    <label for="inCode">รหัสสินค้า</label>
+    <input
+        type="text"
+        id="inCode"
+        list="productCodeList"
+        placeholder="พิมพ์หรือเลือกรหัสสินค้า"
+        autocomplete="off"
+        required
+    >
+    <datalist id="productCodeList"></datalist>
+
+    <label for="inName">ชื่อสินค้า</label>
+    <input
+        type="text"
+        id="inName"
+        placeholder="ชื่อสินค้าจากข้อมูลสินค้า"
+        readonly
+    >
+
+    <label for="inQuantity">จำนวนที่รับเข้า</label>
+    <input
+        type="number"
+        id="inQuantity"
+        min="1"
+        step="1"
+        placeholder="กรอกจำนวนสินค้า"
+        required
+    >
+
+    <label for="inUnit">หน่วยสินค้า</label>
+    <input
+        type="text"
+        id="inUnit"
+        placeholder="หน่วยสินค้าจากข้อมูลสินค้า"
+        readonly
+    >
+
+    <label for="inLocation">ตำแหน่งจัดเก็บ</label>
+    <input
+        type="text"
+        id="inLocation"
+        placeholder="เช่น A-01"
+        required
+    >
+
+    <label for="inDate">วันที่รับสินค้า</label>
+    <input
+        type="date"
+        id="inDate"
+        required
+    >
+
+    <label for="inNote">หมายเหตุ</label>
+    <textarea
+        id="inNote"
+        placeholder="รายละเอียดเพิ่มเติม (ถ้ามี)"
+        rows="3"
+    ></textarea>
+
+    <button type="submit">
+        บันทึกรับสินค้าเข้า
+    </button>
+
+</form>
+
+
+        </section>
+
+        <!-- Stock In History -->
+        <section class="content-card" style="margin-top:25px;">
+
+            <div class="section-heading">
+                <div>
+                    <h2>ประวัติการรับสินค้าเข้า</h2>
+                    <p>Stock In History</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table id="stockInTable">
+
+
+<thead>
+    <tr>
+        <th>รหัสสินค้า</th>
+        <th>ชื่อสินค้า</th>
+        <th>จำนวน</th>
+        <th>หน่วย</th>
+        <th>ตำแหน่งจัดเก็บ</th>
+        <th>วันที่รับเข้า</th>
+        <th>จัดการ</th>
+    </tr>
+</thead>
+
+
+<tbody id="stockInTableBody">
+</tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <p>Warehouse Management System</p>
+            <p>Created by: Ms.Pikunkaew  Authaiphaen
+                            Ms.Pornnatcha Srichatum
+                            Ms.Phijittra  Phaengchan</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- เชื่อมต่อ Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- ตั้งค่าฐานข้อมูล -->
+<script src="supabase-config.js"></script>
+
+<!-- ระบบ JavaScript หลัก -->
+
+<script src="script.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const role = sessionStorage.getItem("wms_user_role");
+    const userName = sessionStorage.getItem("wms_user_name");
+
+    const roleNames = {
+        admin: "แอดมิน",
+        manager: "หัวหน้า",
+        employee: "พนักงาน"
+    };
+
+    const profile = document.querySelector(".user-profile");
+
+    if (profile) {
+        profile.querySelector("strong").textContent =
+            userName || "ผู้ใช้งาน";
+
+        profile.querySelector("p").textContent =
+            roleNames[role] || "ไม่ระบุตำแหน่ง";
+
+        profile.querySelector(".user-avatar").textContent =
+            (userName || "U").charAt(0).toUpperCase();
+    }
+
+});
+</script>
+
+</body>
+</html>
+

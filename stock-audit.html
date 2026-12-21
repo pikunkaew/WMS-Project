@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102B50">
+    <title>WMS | Stock Audit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h2>WMS</h2>
+            <p>WAREHOUSE SYSTEM</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="products.html">ข้อมูลสินค้า</a>
+            <a href="stock-in.html">รับสินค้าเข้า</a>
+            <a href="stock-out.html">จ่ายสินค้าออก</a>
+            <a href="storage.html">ตำแหน่งจัดเก็บ</a>
+            <a href="reports.html">รายงานคลังสินค้า</a>
+            <a href="stock-audit.html" class="active">ตรวจสอบสต็อก</a>
+            <a href="users.html" data-admin-only>จัดการผู้ใช้งาน</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>WMS Project</p>
+            <p>Version 1.0</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>ตรวจสอบความถูกต้องของสต็อก</h2>
+                <p>Stock Audit</p>
+            </div>
+
+            <div class="user-profile">
+                <div class="user-avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <p>Admin</p>
+                </div>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <h1>ตรวจสอบสต็อกสินค้า</h1>
+            <p>ตรวจสอบยอดคงเหลือและความผิดปกติของข้อมูลสินค้า</p>
+        </section>
+
+        <section class="content-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>ผลการตรวจสอบ</h2>
+                    <p>Stock Audit Results</p>
+                </div>
+
+                <button type="button" onclick="runStockAudit()">
+                    ตรวจสอบสต็อก
+                </button>
+            </div>
+
+          <button type="button" onclick="exportStockAudit()">
+    ดาวน์โหลดรายงาน Excel
+</button>
+
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <h3>รายการที่ตรวจสอบทั้งหมด</h3>
+                    <h2 id="auditTotal">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>รายการปกติ</h3>
+                    <h2 id="auditNormal">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>รายการผิดปกติ</h3>
+                    <h2 id="auditProblem">0</h2>
+                </div>
+            </div>
+
+<div style="display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap;">
+
+    <input
+        type="search"
+        id="auditSearch"
+        placeholder="ค้นหารหัสหรือชื่อสินค้า..."
+        oninput="filterStockAudit()"
+        style="flex:1; min-width:180px; padding:11px; border:1px solid #cbd5e1; border-radius:8px;"
+    >
+
+    <select
+        id="auditStatusFilter"
+        onchange="filterStockAudit()"
+        style="padding:11px; border:1px solid #cbd5e1; border-radius:8px;"
+    >
+        <option value="all">แสดงทั้งหมด</option>
+        <option value="ปกติ">เฉพาะรายการปกติ</option>
+        <option value="ผิดปกติ">เฉพาะรายการผิดปกติ</option>
+    </select>
+
+</div>
+
+          
+            <div class="table-wrapper">
+                <table id="auditTable">
+                    <thead>
+                        <tr>
+                            <th>รหัสสินค้า</th>
+                            <th>ชื่อสินค้า</th>
+                            <th>ยอดคงเหลือ</th>
+                            <th>สถานะตรวจสอบ</th>
+                            <th>รายละเอียด</th>
+                        </tr>
+                    </thead>
+                    <tbody id="auditTableBody">
+                        <tr>
+                            <td colspan="5">กดปุ่มตรวจสอบสต็อกเพื่อเริ่มต้น</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+       <footer class="dashboard-footer">
+    <p>Warehouse Management System</p>
+    <p>Stock Audit Module</p>
+    <p>Created by: Ms.Pikunkaew Authaiphaen</p>
+    <p>Ms.Pornnatcha Srichatum</p>
+    <p>Ms.Phijittra Phaengchan</p>
+</footer>
+
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="script.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const role = sessionStorage.getItem("wms_user_role");
+    const userName = sessionStorage.getItem("wms_user_name");
+
+    const roleNames = {
+        admin: "แอดมิน",
+        manager: "หัวหน้า",
+        employee: "พนักงาน"
+    };
+
+    const profile = document.querySelector(".user-profile");
+
+    if (profile) {
+        profile.querySelector("strong").textContent =
+            userName || "ผู้ใช้งาน";
+
+        profile.querySelector("p").textContent =
+            roleNames[role] || "ไม่ระบุตำแหน่ง";
+
+        profile.querySelector(".user-avatar").textContent =
+            (userName || "U").charAt(0).toUpperCase();
+    }
+
+});
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102B50">
+    <title>WMS | Product Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>WMS</h2>
+            <p>WAREHOUSE SYSTEM</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="products.html" class="active">ข้อมูลสินค้า</a>
+            <a href="#">รับสินค้าเข้า</a>
+            <a href="#">จ่ายสินค้าออก</a>
+            <a href="#">ตำแหน่งจัดเก็บ</a>
+            <a href="#">รายงานคลังสินค้า</a>
+            <a href="users.html" data-admin-only>จัดการผู้ใช้งาน</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>WMS Project</p>
+            <p>Version 1.0</p>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>จัดการข้อมูลสินค้า</h2>
+                <p>Product Management</p>
+            </div>
+
+            <div class="user-profile">
+                <div class="user-avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <p>Admin</p>
+                </div>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <h1>ข้อมูลสินค้าในคลัง</h1>
+            <p>จัดการ ตรวจสอบ และค้นหาข้อมูลสินค้า</p>
+        </section>
+
+        <section class="content-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>รายการสินค้าทั้งหมด</h2>
+                    <p>Product Inventory</p>
+                </div>
+
+                <button type="button" onclick="showAddProduct()">
+                    + เพิ่มสินค้า
+                </button>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <input
+                    type="search"
+                    id="searchProduct"
+                    placeholder="ค้นหาด้วยรหัสหรือชื่อสินค้า..."
+                    style="width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;"
+                    oninput="searchProducts()"
+                >
+            </div>
+
+            <div class="table-wrapper">
+                <table id="productTable">
+
+<thead>
+    <tr>
+        <th>รหัสสินค้า</th>
+        <th>ชื่อสินค้า</th>
+        <th>หมวดหมู่</th>
+        <th>จำนวนคงเหลือ</th>
+        <th>หน่วย</th>
+        <th>ตำแหน่งจัดเก็บ</th>
+        <th>สถานะสินค้า</th>
+<th>แก้ไข</th>
+<th>ลบ</th>
+    </tr>
+</thead>
+
+                    <tbody>
+                        <tr>
+                            <td>WMS001</td>
+                            <td>กล่องบรรจุภัณฑ์</td>
+                            <td>บรรจุภัณฑ์</td>
+                            <td>250</td>
+                            <td>ชิ้น</td>
+                            <td>A-01</td>
+                        </tr>
+
+                        <tr>
+                            <td>WMS002</td>
+                            <td>เทปกาว</td>
+                            <td>อุปกรณ์</td>
+                            <td>80</td>
+                            <td>ม้วน</td>
+                            <td>A-02</td>
+                        </tr>
+
+                        <tr>
+                            <td>WMS003</td>
+                            <td>ถุงพลาสติก</td>
+                            <td>บรรจุภัณฑ์</td>
+                            <td>8</td>
+                            <td>แพ็ก</td>
+                            <td>B-01</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+      <!-- Add Product Modal -->
+<div id="addProductModal" class="modal-overlay">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <div>
+                <h2>เพิ่มสินค้าใหม่</h2>
+                <p>กรอกข้อมูลสินค้าเข้าสู่ระบบคลังสินค้า</p>
+            </div>
+
+            <button type="button"
+                    class="modal-close"
+                    onclick="closeAddProductModal()">
+                &times;
+            </button>
+        </div>
+
+        <form id="addProductForm" onsubmit="saveNewProduct(event)">
+
+            <label for="newProductCode">รหัสสินค้า</label>
+            <input type="text" id="newProductCode"
+                   placeholder="เช่น WMS004" required>
+
+            <label for="newProductName">ชื่อสินค้า</label>
+            <input type="text" id="newProductName"
+                   placeholder="กรอกชื่อสินค้า" required>
+
+            <label for="newProductCategory">หมวดหมู่สินค้า</label>
+            <input type="text" id="newProductCategory"
+                   placeholder="เช่น บรรจุภัณฑ์" required>
+
+            <label for="newProductQuantity">จำนวนเริ่มต้น</label>
+            <input type="number" id="newProductQuantity"
+                   min="0" step="1" value="0" required>
+
+            <label for="newProductUnit">หน่วยสินค้า</label>
+            <input type="text" id="newProductUnit"
+                   placeholder="เช่น ชิ้น, กล่อง, ม้วน" required>
+
+            <label for="newProductLocation">ตำแหน่งจัดเก็บ</label>
+            <input type="text" id="newProductLocation"
+                   placeholder="เช่น A-01" required>
+
+            <div class="modal-actions">
+                <button type="button"
+                        class="btn-cancel"
+                        onclick="closeAddProductModal()">
+                    ยกเลิก
+                </button>
+
+                <button type="submit" class="btn-save">
+                    บันทึกสินค้า
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+      <!-- Edit Product Modal -->
+<div id="editProductModal" class="modal-overlay">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <div>
+                <h2>แก้ไขข้อมูลสินค้า</h2>
+                <p>ปรับปรุงข้อมูลสินค้าในระบบคลังสินค้า</p>
+            </div>
+
+            <button type="button"
+                    class="modal-close"
+                    onclick="closeEditProductModal()">
+                &times;
+            </button>
+        </div>
+
+        <form id="editProductForm" onsubmit="saveProductEdit(event)">
+
+            <label for="editProductCode">รหัสสินค้า</label>
+            <input type="text" id="editProductCode" required>
+
+            <label for="editProductName">ชื่อสินค้า</label>
+            <input type="text" id="editProductName" required>
+
+            <label for="editProductCategory">หมวดหมู่สินค้า</label>
+            <input type="text" id="editProductCategory" required>
+
+            <label for="editProductQuantity">จำนวนเริ่มต้น (แก้ไขผ่านระบบรับเข้า–จ่ายออก)</label>
+<input type="number" id="editProductQuantity"
+       min="0" step="1" readonly>
+
+            <label for="editProductUnit">หน่วยสินค้า</label>
+            <input type="text" id="editProductUnit" required>
+
+            <label for="editProductLocation">ตำแหน่งจัดเก็บ</label>
+            <input type="text" id="editProductLocation" required>
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        class="btn-cancel"
+                        onclick="closeEditProductModal()">
+                    ยกเลิก
+                </button>
+
+                <button type="submit" class="btn-save">
+                    บันทึกการแก้ไข
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+      
+        <footer class="dashboard-footer">
+            <p>Warehouse Management System</p>
+            <p>Created by: Ms.Pikunkaew  Authaiphaen
+                            Ms.Pornnatcha Srichatum
+                            Ms.Phijittra  Phaengchan</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="script.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const role = sessionStorage.getItem("wms_user_role");
+    const userName = sessionStorage.getItem("wms_user_name");
+
+    const roleNames = {
+        admin: "แอดมิน",
+        manager: "หัวหน้า",
+        employee: "พนักงาน"
+    };
+
+    const profile = document.querySelector(".user-profile");
+
+    if (profile) {
+        profile.querySelector("strong").textContent =
+            userName || "ผู้ใช้งาน";
+
+        profile.querySelector("p").textContent =
+            roleNames[role] || "ไม่ระบุตำแหน่ง";
+
+        profile.querySelector(".user-avatar").textContent =
+            (userName || "U").charAt(0).toUpperCase();
+    }
+
+});
+</script>
+
+</body>
+</html>
