@@ -2066,3 +2066,8 @@ async function testWMSConnection() {
 }
 
 window.testWMSConnection = testWMSConnection;
+document.addEventListener("DOMContentLoaded", function () {
+    if (window.location.pathname.endsWith("/dashboard.html")) {
+        testWMSConnection();
+    }
+});
