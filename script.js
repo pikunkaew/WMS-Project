@@ -5,36 +5,170 @@
 // ========================================
 
 
+
 // ========================================
-// 1. DATABASE STORAGE
+// 1. DATABASE STORAGE - SUPABASE
+// ระบบจัดเก็บข้อมูลผ่านฐานข้อมูลกลาง
 // ========================================
 
-const PRODUCT_KEY = "wms_products";
-const STOCK_IN_KEY = "wms_stock_in";
-const STOCK_OUT_KEY = "wms_stock_out";
-const USER_KEY = "wms_users";
+const db = window.wmsSupabase;
 
-function readData(key, fallback = []) {
-    try {
-        const data = localStorage.getItem(key);
-        return data === null ? null : JSON.parse(data);
-    } catch (error) {
-        console.error("อ่านข้อมูลไม่สำเร็จ:", key, error);
-        return fallback;
-    }
-}
+let productsCache = [];
+let stockInCache = [];
+let stockOutCache = [];
+let locationsCache = [];
 
-function writeData(key, data) {
-    try {
-        localStorage.setItem(key, JSON.stringify(data));
-        return true;
-    } catch (error) {
-        console.error("บันทึกข้อมูลไม่สำเร็จ:", error);
-        alert("ไม่สามารถบันทึกข้อมูลได้ กรุณาตรวจสอบพื้นที่จัดเก็บ");
+// ตรวจสอบการเชื่อมต่อ
+function checkDatabase() {
+    if (!db) {
+        alert("ไม่พบการเชื่อมต่อ Supabase กรุณาตรวจสอบ supabase-config.js");
         return false;
     }
+    return true;
 }
 
+// โหลดข้อมูลสินค้า
+async function loadProducts() {
+    if (!checkDatabase()) return [];
+
+    const { data, error } = await db
+        .from("products")
+        .select(`
+            id,
+            product_code,
+            product_name,
+            category,
+            unit,
+            opening_stock,
+            minimum_stock,
+            location_id,
+            storage_locations(location_code)
+        `)
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        console.error("โหลดสินค้าไม่สำเร็จ:", error);
+        alert("โหลดข้อมูลสินค้าไม่สำเร็จ: " + error.message);
+        return [];
+    }
+
+    productsCache = data || [];
+    return productsCache;
+}
+
+// โหลดประวัติรับสินค้าเข้า
+async function loadStockIn() {
+    if (!checkDatabase()) return [];
+
+    const { data, error } = await db
+        .from("stock_in")
+        .select("*")
+        .order("received_date", { ascending: false });
+
+    if (error) {
+        console.error("โหลดรายการรับเข้าไม่สำเร็จ:", error);
+        alert("โหลดรายการรับเข้าไม่สำเร็จ: " + error.message);
+        return [];
+    }
+
+    stockInCache = data || [];
+    return stockInCache;
+}
+
+// โหลดประวัติจ่ายสินค้าออก
+async function loadStockOut() {
+    if (!checkDatabase()) return [];
+
+    const { data, error } = await db
+        .from("stock_out")
+        .select("*")
+        .order("issued_date", { ascending: false });
+
+    if (error) {
+        console.error("โหลดรายการจ่ายออกไม่สำเร็จ:", error);
+        alert("โหลดรายการจ่ายออกไม่สำเร็จ: " + error.message);
+        return [];
+    }
+
+    stockOutCache = data || [];
+    return stockOutCache;
+}
+
+// โหลดตำแหน่งจัดเก็บ
+async function loadStorageLocations() {
+    if (!checkDatabase()) return [];
+
+    const { data, error } = await db
+        .from("storage_locations")
+        .select("*")
+        .order("location_code");
+
+    if (error) {
+        console.error("โหลดตำแหน่งจัดเก็บไม่สำเร็จ:", error);
+        alert("โหลดตำแหน่งจัดเก็บไม่สำเร็จ: " + error.message);
+        return [];
+    }
+
+    locationsCache = data || [];
+    return locationsCache;
+}
+
+// เพิ่มสินค้า
+async function saveProductToDB(product) {
+    if (!checkDatabase()) return null;
+
+    const { data, error } = await db
+        .from("products")
+        .insert(product)
+        .select()
+        .single();
+
+    if (error) {
+        console.error("บันทึกสินค้าไม่สำเร็จ:", error);
+        alert("บันทึกสินค้าไม่สำเร็จ: " + error.message);
+        return null;
+    }
+
+    return data;
+}
+
+// แก้ไขสินค้า
+async function updateProductInDB(id, changes) {
+    if (!checkDatabase()) return null;
+
+    const { data, error } = await db
+        .from("products")
+        .update(changes)
+        .eq("id", id)
+        .select()
+        .single();
+
+    if (error) {
+        console.error("แก้ไขสินค้าไม่สำเร็จ:", error);
+        alert("แก้ไขสินค้าไม่สำเร็จ: " + error.message);
+        return null;
+    }
+
+    return data;
+}
+
+// ลบสินค้า
+async function deleteProductFromDB(id) {
+    if (!checkDatabase()) return false;
+
+    const { error } = await db
+        .from("products")
+        .delete()
+        .eq("id", id);
+
+    if (error) {
+        console.error("ลบสินค้าไม่สำเร็จ:", error);
+        alert("ลบสินค้าไม่สำเร็จ: " + error.message);
+        return false;
+    }
+
+    return true;
+}
 
 // ========================================
 // 2. PRODUCT MANAGEMENT
