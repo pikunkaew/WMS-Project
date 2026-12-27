@@ -149,15 +149,10 @@
 <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
-
-<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script>
 <script src="script.js"></script>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-
     const role = sessionStorage.getItem("wms_user_role");
     const userName = sessionStorage.getItem("wms_user_name");
 
@@ -179,10 +174,8 @@ document.addEventListener("DOMContentLoaded", function () {
         profile.querySelector(".user-avatar").textContent =
             (userName || "U").charAt(0).toUpperCase();
     }
-
 });
 </script>
 
 </body>
 </html>
-
